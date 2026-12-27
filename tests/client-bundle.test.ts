@@ -130,8 +130,8 @@ describe('dist/client.js bundle contract & dsh-provider-ui v1.2.3 smoke', () => 
     const { id, plugin, code } = loadBuiltClientPlugin()
     expect(id).toBe(PACKAGE_NAME)
     expect(plugin.name).toBe(PACKAGE_NAME)
-    expect(plugin.inject).toEqual(['slots', 'remote', 'remote.settings', 'theme', 'uiResponsive'])
-    expect(plugin.inject).not.toContain('remote.antigravity')
+    expect(plugin.inject).toEqual(['slots', 'remote', 'remote:settings', 'theme', 'uiResponsive'])
+    expect(plugin.inject).not.toContain('remote:antigravity')
     expect(code.trimEnd().endsWith('//# sourceMappingURL=client.js.map')).toBe(true)
 
     const builtins = new Set(
@@ -216,7 +216,7 @@ describe('dist/client.js bundle contract & dsh-provider-ui v1.2.3 smoke', () => 
         },
       },
       get(name: string) {
-        if (name === 'remote.antigravity') return remoteFace
+        if (name === 'remote:antigravity') return remoteFace
         return undefined
       },
       effect(fn: () => (() => void | Promise<void>) | void) {

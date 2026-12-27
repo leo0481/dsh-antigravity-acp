@@ -52,7 +52,7 @@ function AntigravityNavIcon({ size }: DshSettingsSectionIconProps) {
 
 const clientPlugin = {
   name: PACKAGE_NAME,
-  inject: ['slots', 'remote', 'remote.settings', 'theme', 'uiResponsive'],
+  inject: ['slots', 'remote', 'remote:settings', 'theme', 'uiResponsive'],
   apply(ctx: ClientCordisContext): void {
     const getLocale = (): ClientLocaleServiceLike | undefined =>
       ctx.get?.('locale') as ClientLocaleServiceLike | undefined

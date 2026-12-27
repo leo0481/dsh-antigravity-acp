@@ -8,8 +8,7 @@
  * `incompatible-version` 拒绝安装。
  *
  * 0.1.10 曾把三个 `dsh-*` peer 写成逐 alpha 枚举（止于 `0.2.1-alpha.3`），宿主升到
- * `0.2.1-alpha.4` 后就被判为不兼容。这里把「必须写成覆盖 0.2.x 整个 alphas 段的宽范围」
- * 固化成断言，避免同一个坑再踩一次。
+ * `0.2.1-alpha.4` 后就被判为不兼容。这里对当前支持的 0.4.x 版本范围校验预发布、正式版和上下界。
  */
 
 import { existsSync, readFileSync } from 'node:fs'
@@ -120,12 +119,12 @@ describe('宿主兼容性声明', () => {
     expect(names).toContain('@deepseek-ai/dsh-typert-protocol')
   })
 
-  it('每个受校验 peer 都覆盖 0.3.x 段（>=0.3.0-rc.1 <0.4.0-0，不做旧版兼容）', () => {
+  it('每个受校验 peer 都覆盖 0.4.x 段（>=0.4.0-rc.1 <0.5.0-0）', () => {
     for (const [name, range] of peers) {
-      for (const version of ['0.3.0-rc.1', '0.3.0-rc.2', '0.3.0', '0.3.1', '0.3.9']) {
+      for (const version of ['0.4.0-rc.1', '0.4.0-rc.2', '0.4.0', '0.4.1', '0.4.9']) {
         expect(satisfies(version, range), `${name} 应满足 ${version}`).toBe(true)
       }
-      for (const version of ['0.2.3-alpha.4', '0.3.0-alpha.1', '0.4.0-0', '0.4.0', '1.0.0']) {
+      for (const version of ['0.3.0-rc.1', '0.4.0-alpha.3', '0.5.0-0', '0.5.0', '1.0.0']) {
         expect(satisfies(version, range), `${name} 不应满足 ${version}`).toBe(false)
       }
     }
@@ -180,10 +179,10 @@ describe('宿主兼容性声明', () => {
 
   it('声明 engines.dsh、图标与多语言展示元数据', () => {
     expect(typeof manifest.engines?.dsh).toBe('string')
-    for (const version of ['0.3.0-rc.1', '0.3.0-rc.2', '0.3.0', '0.3.2']) {
+    for (const version of ['0.4.0-rc.1', '0.4.0-rc.2', '0.4.0', '0.4.2']) {
       expect(satisfies(version, manifest.engines!.dsh!)).toBe(true)
     }
-    for (const version of ['0.2.3-alpha.4', '0.3.0-alpha.1', '0.4.0-0', '0.4.0']) {
+    for (const version of ['0.3.0-rc.1', '0.4.0-alpha.3', '0.5.0-0', '0.5.0']) {
       expect(satisfies(version, manifest.engines!.dsh!)).toBe(false)
     }
 

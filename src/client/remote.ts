@@ -115,7 +115,7 @@ export function isTransientTransportError(error: unknown): boolean {
 }
 
 function readRemoteFace(ctx: ClientContextLike): AntigravityRawRemoteFace | undefined {
-  const viaGet = ctx.get?.(`remote.${REMOTE_SERVICE_NAME}`) as AntigravityRawRemoteFace | undefined
+  const viaGet = ctx.get?.(`remote:${REMOTE_SERVICE_NAME}`) as AntigravityRawRemoteFace | undefined
   // Do not fall back to `ctx.remote[REMOTE_SERVICE_NAME]` here.  Cordis treats
   // undeclared nested service properties as a hard access error ("without
   // inject"), which is exactly what the settings page hit while the Typert
